@@ -20,7 +20,7 @@ services:
       - "${BUILDER_SOURCE}:/home/builder/src"
 
       # Makes timezone and time information available
-      - /etc/timezone:/etc/timezone:ro
+      - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime:ro
 
       # Mount in our own `commands.json` over whatever
