@@ -1,6 +1,6 @@
 #!/bin/sh
 
-function init()
+function init
 {
 	echo "$SNAC_BASEDIR" > /tmp/f.txt
 	echo "$SNAC_BIND_ADDR" >> /tmp/f.txt
