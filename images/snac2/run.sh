@@ -19,7 +19,7 @@ function init()
 echo "Checking for base directory at '$SNAC_BASEDIR'..."
 if [ -d "$SNAC_BASEDIR" ]
 then
-	init()
+	init
 fi
 
 echo "Now starting snac..."
