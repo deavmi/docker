@@ -1,7 +1,7 @@
 services:
   snac:
     build:
-      context: ../../../../images/snac
+      context: ../../../../images/snac2
     container_name: snac
     # TODO: Move these
     restart: unless-stopped
