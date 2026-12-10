@@ -5,6 +5,7 @@ services:
     container_name: snac
     # TODO: Move these
     restart: unless-stopped
+    user: ${USER_UID}:${USER_GID}
     environment:
       - SNAC_BASEDIR=/data
       - SNAC_BIND_ADDR=${SNAC_BIND_ADDR}
