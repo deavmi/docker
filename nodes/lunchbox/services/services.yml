@@ -1,0 +1,6 @@
+include:
+  # Snac2 ActivityPub server
+  - path: snac/snac.yml
+    env_file:
+      # Default env file
+      - snac/.env

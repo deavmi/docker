@@ -5,17 +5,11 @@ include:
   # Core services
   - path: core/core.yml
 
-#   # YggMail service
-#   - path: yggmail/compose.yml
-#     env_file:
-#       # Default env file
-#       - .env
-# 
-#       # YggMail specifics
-#       - .env.yggmail
-# 
-#       # YggMail secrets
-#       - .env.yggmail.secrets
+  # Auxilliary services
+  - path: services/services.yml
+    env_file:
+      # Default env file
+      - .env
 
 #   # paperlessNG service
 #   - path: paperless/compose.yml
