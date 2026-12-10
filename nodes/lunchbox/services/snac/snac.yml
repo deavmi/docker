@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     user: ${USER_UID}:${USER_GID}
     environment:
-      - SNAC_BASEDIR=/data
+      - SNAC_BASEDIR=/data/data
       - SNAC_BIND_ADDR=${SNAC_BIND_ADDR}
       - SNAC_BIND_PORT=${SNAC_BIND_PORT}
       - SNAC_HOSTNAME=${SNAC_HOSTNAME}
