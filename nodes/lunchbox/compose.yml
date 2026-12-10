@@ -66,7 +66,8 @@ include:
   # - ntfy.yml
   # - cryptpad/compose.yml
 
-
+  # Darknet routers
+  - darknets.yml
   
 services:
   statistics:
@@ -74,20 +75,6 @@ services:
       file: ../../services/node_exporter/compose.yml
       service: statistics
     container_name: host_statistics
-
-  yggdrasil:
-    extends:
-      file: ../../services/yggdrasil/compose.yml
-      service: yggdrasil
-    container_name: yggdrasil
-    network_mode: "host"
-
-  # mycelium:
-  #   extends:
-  #     file: ../../services/mycelium/compose.yml
-  #     service: mycelium
-  #   container_name: mycelium
-  #   network_mode: "host"
 
   # web:
   #   container_name: web
