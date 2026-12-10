@@ -19,7 +19,10 @@ FROM debian:latest AS base
 COPY --from=build /src/snac /bin/snac
 
 # libcurl is needed (load-time or dynamic linking)
-RUN apt install libcurl4-openssl-dev -y
+#
+# This package brings in the needed object files
+RUN apt update
+RUN apt install libcurl4 -y
 
 # Copy over the run script
 COPY run.sh /run.sh
