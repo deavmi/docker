@@ -20,6 +20,7 @@ COPY --from=build /src/snac /bin/snac
 
 # Copy over the run script
 COPY run.sh /run.sh
+RUN chmod +x /run.sh
 
 # Run the run script
 ENV SNAC_BASEDIR=/data
