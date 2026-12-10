@@ -18,6 +18,9 @@ RUN make
 FROM debian:latest AS base
 COPY --from=build /src/snac /bin/snac
 
+# libcurl is needed (load-time or dynamic linking)
+RUN apt install libcurl4-openssl -y
+
 # Copy over the run script
 COPY run.sh /run.sh
 RUN chmod +x /run.sh
