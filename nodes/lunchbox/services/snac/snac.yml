@@ -1,0 +1,16 @@
+services:
+  snac:
+    build:
+      context: ../../../../images/snac
+    container_name: snac
+    # TODO: Move these
+    restart: unless-stopped
+    environment:
+      - SNAC_BASEDIR=/data
+      - SNAC_BIND_ADDR=${SNAC_BIND_ADDR}
+      - SNAC_BIND_PORT=${SNAC_BIND_PORT}
+      - SNAC_HOSTNAME=${SNAC_HOSTNAME}
+      - SNAC_URL_PREFIX=${SNAC_URL_PREFIX}
+      - SNAC_ADMIN_EMAIL=${SNAC_ADMIN_EMAIL}
+    volumes:
+      - ${SNAC_DATA_DIR}:/data:z
