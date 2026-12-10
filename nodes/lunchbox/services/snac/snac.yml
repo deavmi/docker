@@ -12,5 +12,10 @@ services:
       - SNAC_HOSTNAME=${SNAC_HOSTNAME}
       - SNAC_URL_PREFIX=${SNAC_URL_PREFIX}
       - SNAC_ADMIN_EMAIL=${SNAC_ADMIN_EMAIL}
+    networks:
+      ipv6_pool_net:
+        ipv6_address: ${SNAC_PUBLIC_IPV6}
+      ygg_pool_net:
+        ipv6_address: ${SNAC_YGG_IPV6}
     volumes:
       - ${SNAC_DATA_DIR}:/data:z
