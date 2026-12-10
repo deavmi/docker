@@ -13,6 +13,9 @@ services:
       - SNAC_HOSTNAME=${SNAC_HOSTNAME}
       - SNAC_URL_PREFIX=${SNAC_URL_PREFIX}
       - SNAC_ADMIN_EMAIL=${SNAC_ADMIN_EMAIL}
+    capabilities:
+      # To bind to ports below 1024
+      - CAP_NET_BIND_SERVICE
     networks:
       ipv6_pool_net:
         ipv6_address: ${SNAC_PUBLIC_IPV6}
