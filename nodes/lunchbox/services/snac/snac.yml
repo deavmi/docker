@@ -16,26 +16,50 @@ services:
     # cap_add:
       # To bind to ports below 1024
       # - CAP_NET_BIND_SERVICE
-    # Run in same network namespace as `snac_proxy`
-    # so that we can bind to its network interface
-    network_mode: service:snac_proxy
-    volumes:
-      - ${SNAC_DATA_DIR}:/data:z
-
-  # Reverse proxy with HTTPS for `snac`
-  snac_proxy:
-    build:
-      context: flat/
-    restart: unless-stopped
-    container_name: snac_proxy
     networks:
       ipv6_pool_net:
         ipv6_address: ${SNAC_PUBLIC_IPV6}
       ygg_pool_net:
-        ipv6_address: ${SNAC_YGG_IPV6}
+        ipv6_address: ${SNAC_PUBLIC_INTERNAL}
+    volumes:
+      - ${SNAC_DATA_DIR}:/data:z
+
+  snac_web_ygg:
+    build:
+      context: web/
+    restart: unless-stopped
+    container_name: snac_web_ygg
     environment:
-      - "DOMAIN=${SNAC_DOMAIN}"
-      # - "WHERE_TO_ADDR=gitea_old_anubis" (FIXME: Lookup fails to resolve by Caddy, not sure why)
-      - "WHERE_TO_ADDR=[::1]"
-      - "WHERE_TO_PORT=${SNAC_BIND_PORT}"
-      - "DEBUG_LEVEL=INFO"
+      - "DOMAIN="
+      - "DOMAIN_1="
+      - "DOMAIN_2="
+      - "MAP_TO_PORT=${SNAC_BIND_PORT}"
+      - "MAP_TO_ADDR=snac"
+    networks:
+      ygg_pool_net:
+        ipv6_address: ${SNAC_YGG_IPV6}
+    ports:
+      - "80/tcp"
+      - "80/udp" # TODO: Does quick run on non-HTTPS?
+      - "443/tcp"
+      - "443/udp"
+
+  snac_web_clear:
+    build:
+      context: web/
+    restart: unless-stopped
+    container_name: snac_web_clear
+    environment:
+      - "DOMAIN=${SNAC_DOMAIN_1}"
+      - "DOMAIN_1=${SNAC_DOMAIN_2}"
+      - "DOMAIN_2=${SNAC_DOMAIN_3}"
+      - "MAP_TO_PORT=${SNAC_BIND_PORT}"
+      - "MAP_TO_ADDR=snac"
+    networks:
+      ipv6_pool_net:
+        ipv6_address: ${SNAC_PUBLIC_IPV6}
+    ports:
+      - "80/tcp"
+      - "80/udp" # TODO: Does quick run on non-HTTPS?
+      - "443/tcp"
+      - "443/udp"
