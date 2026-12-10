@@ -17,3 +17,10 @@ RUN make
 # Prepare base image
 FROM debian:latest AS base
 COPY --from=build /src/snac /bin/snac
+
+# Copy over the run script
+COPY run.sh /run.sh
+
+# Run the run script
+ENV SNAC_BASEDIR=/data
+CMD /run.sh
