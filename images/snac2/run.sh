@@ -17,7 +17,7 @@ function init
 
 # Check if the base directory exists
 echo "Checking for base directory at '$SNAC_BASEDIR'..."
-if [ -d "$SNAC_BASEDIR" ]
+if [ ! -d "$SNAC_BASEDIR" ]
 then
 	init
 fi
