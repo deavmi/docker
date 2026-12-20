@@ -9,6 +9,8 @@ services:
         ipv6_address: ${RESTREAMER_IPV6_ADDR}
       ygg_pool_net:
         ipv6_address: ${RESTREAMER_YGG_ADDR}
+    ports:
+      - 8080/tcp
     environment:
       # Listener for HTTP
       - "CORE_ADDRESS=[::]:80"
@@ -25,9 +27,13 @@ services:
       # Data storage
       - CORE_STORAGE_DISK_DIR=/data
 
-      # database storage
+      # Database storage
       - CORE_DB_DIR=/db
+
+      # Configuration directory
+      - CORE_CONFIGFILE=/config/config.json
     volumes:
       - ${RESTREAMER_DATA_DIR}:/data:z
       - ${RESTREAMER_DB_DIR}:/db:z
+      - ${RESTREAMER_CONFIG_DIR}:/config:z
 
