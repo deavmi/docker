@@ -1,0 +1,27 @@
+services:
+  restreamer:
+    image: datarhei/restreamer:rpi-latest
+    container_name: restreamer
+    restart: unless-stopped
+    networks:
+      
+    environment:
+      # Listener for HTTP
+      - "CORE_ADDRESS=:::80"
+      - CORE_TLS_ENABLE=false
+
+      # Authentication
+      - CORE_API_AUTH_USERNAME=${RESTREAMER_USERNAME}
+      - CORE_API_AUTH_PASSWORD=${RESTREAMER_PASSWORD}
+
+      # Prometheus metrics (on `/metrics`)
+      - CORE_METRICS_ENABLE=true
+      - CORE_METRICS_ENABLE_PROMETHEUS=true
+
+      # Data storage
+      - CORE_STORAGE_DISK_DIR=/data
+
+      # database storage
+      - CORE_DB_DIR=/db
+
+
