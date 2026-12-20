@@ -3,6 +3,7 @@ services:
     image: datarhei/restreamer:rpi-latest
     container_name: restreamer
     restart: unless-stopped
+    user: ${USER_UID}:${USER_GID}
     networks:
       ipv6_pool_net:
         ipv6_address: ${RESTREAMER_IPV6_ADDR}
@@ -26,5 +27,7 @@ services:
 
       # database storage
       - CORE_DB_DIR=/db
-
+    volumes:
+      - ${RESTREAMER_DATA_DIR}:/data
+      - ${RESTREAMER_DB_DIR}:/db
 
