@@ -4,7 +4,10 @@ services:
     container_name: restreamer
     restart: unless-stopped
     networks:
-      
+      ipv6_pool_net:
+        ipv6_address: ${RESTREAMER_IPV6_ADDR}
+      ygg_pool_net:
+        ipv6_address: ${RESTREAMER_YGG_ADDR}
     environment:
       # Listener for HTTP
       - "CORE_ADDRESS=:::80"
