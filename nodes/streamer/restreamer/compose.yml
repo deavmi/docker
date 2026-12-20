@@ -28,6 +28,6 @@ services:
       # database storage
       - CORE_DB_DIR=/db
     volumes:
-      - ${RESTREAMER_DATA_DIR}:/data
-      - ${RESTREAMER_DB_DIR}:/db
+      - ${RESTREAMER_DATA_DIR}:/data:z
+      - ${RESTREAMER_DB_DIR}:/db:z
 
