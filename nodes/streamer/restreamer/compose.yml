@@ -1,3 +1,7 @@
+include:
+  # Additional network definitions
+  - add_networks.yml
+
 services:
   restreamer:
     image: datarhei/restreamer:rpi-latest
@@ -6,11 +10,9 @@ services:
     user: ${USER_UID}:${USER_GID}
     networks:
       ipv6_pool_net:
-        ipv6_address: ${RESTREAMER_IPV6_ADDR}
+        ipv6_address: ${RESTREAMER_IPV6_ADDR_INTERNAL}
       ygg_pool_net:
-        ipv6_address: ${RESTREAMER_YGG_ADDR}
-    ports:
-      - 8080/tcp
+        ipv6_address: ${RESTREAMER_YGG_ADDR_INTERNAL}
     environment:
       # Listener for HTTP
       - "CORE_ADDRESS=[::]:8080"
@@ -38,3 +40,42 @@ services:
       - ${RESTREAMER_DB_DIR}:/db:z
       - ${RESTREAMER_CONFIG_DIR}:/config:z
 
+  restreamer_web_ygg:
+    build:
+      context: web/
+    restart: unless-stopped
+    container_name: restreamer_web_ygg
+    environment:
+      - "DOMAIN="
+      - "DOMAIN_1="
+      - "DOMAIN_2="
+      - "MAP_TO_PORT=8080"
+      - "MAP_TO_ADDR=restreamer"
+    networks:
+      ygg_pool_net:
+        ipv6_address: ${RESTREAMER_YGG_ADDR}
+    ports:
+      - "80/tcp"
+      - "80/udp" # TODO: Does quick run on non-HTTPS?
+      - "443/tcp"
+      - "443/udp"
+
+  restreamer_web_clear:
+    build:
+      context: web/
+    restart: unless-stopped
+    container_name: restreamer_web_clear
+    environment:
+      - "DOMAIN=${RESTREAMER_DOMAIN_1}"
+      - "DOMAIN_1=${RESTREAMER_DOMAIN_2}"
+      - "DOMAIN_2=${RESTREAMER_DOMAIN_3}"
+      - "MAP_TO_PORT=8080"
+      - "MAP_TO_ADDR=restreamer"
+    networks:
+      ipv6_pool_net:
+        ipv6_address: ${RESTREAMER_IPV6_ADDR}
+    ports:
+      - "80/tcp"
+      - "80/udp" # TODO: Does quick run on non-HTTPS?
+      - "443/tcp"
+      - "443/udp"
