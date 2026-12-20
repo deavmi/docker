@@ -6,7 +6,7 @@ include:
   - path: core/core.yml
 
   # Streamer
-  - path: restreamer/restreamer.yml
+  - path: restreamer/compose.yml
     env_file:
       # Defaults
       - .env
