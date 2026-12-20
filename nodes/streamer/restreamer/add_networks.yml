@@ -1,0 +1,9 @@
+networks:
+  restreamerNet:
+    driver: bridge
+    name: restreamerNet
+    enable_ipv6: true
+    enable_ipv4: false
+    ipam:
+      config:
+        - subnet: fde4:493b:fa7f::/48
