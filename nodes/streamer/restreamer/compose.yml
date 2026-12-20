@@ -13,10 +13,11 @@ services:
       - 8080/tcp
     environment:
       # Listener for HTTP
-      - "CORE_ADDRESS=[::]:80"
+      - "CORE_ADDRESS=[::]:8080"
       - CORE_TLS_ENABLE=false
 
       # Authentication
+      - CORE_API_AUTH_ENABLE=true
       - CORE_API_AUTH_USERNAME=${RESTREAMER_USERNAME}
       - CORE_API_AUTH_PASSWORD=${RESTREAMER_PASSWORD}
 
