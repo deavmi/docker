@@ -13,8 +13,6 @@ services:
         ipv6_address: ${RESTREAMER_IPV6_ADDR_INTERNAL}
       ygg_pool_net:
         ipv6_address: ${RESTREAMER_YGG_ADDR_INTERNAL}
-    devices:
-      - /dev/video0:/dev/video0
     environment:
       # Listener for HTTP
       - "CORE_ADDRESS=[::]:8080"
