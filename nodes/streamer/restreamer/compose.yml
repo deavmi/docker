@@ -27,6 +27,9 @@ services:
       - CORE_METRICS_ENABLE=true
       - CORE_METRICS_ENABLE_PROMETHEUS=true
 
+      # Performance
+      - CORE_SESSIONS_MAXBITRATE_MBIT=${RESTREAMER_MAX_BW_MBIT}
+
       # Data storage
       - CORE_STORAGE_DISK_DIR=/data
 
