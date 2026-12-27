@@ -1,5 +1,5 @@
 # Base image
-FROM ghcr.io/deavmi/rrcd:main AS base
+FROM debian:latest AS base
 MAINTAINER "Tristan Brice Velloza Kildaire" "deavmi@redxen.eu"
 
 # Don't allow interactive prompts when using apt
@@ -14,6 +14,14 @@ RUN apt install ncat -y
 RUN apt install picocom -y
 RUN apt install curl wget -y
 RUN apt install net-tools dnsutils iputils-ping -y
+
+# Install python
+RUN apt install python3 python3-pip -y
+
+# Clone in the source code and perform the installation
+ADD https://github.com/kc1awv/rrcd.git#main /src
+WORKDIR /src
+RUN python3 -m pip install . --break-system-packages
 
 # Activate build argument `PURE_INSTALL`
 # install binaries to to our PATH
