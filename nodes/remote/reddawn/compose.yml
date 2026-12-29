@@ -30,6 +30,7 @@ services:
     image: ghcr.io/deavmi/unrealircd-docker:master
     container_name: ircd
     restart: unless-stopped
+    user: ${USER_UID}:${USER_GID}
     networks:
       - mainNet
     volumes:
