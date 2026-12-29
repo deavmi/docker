@@ -34,7 +34,8 @@ services:
     networks:
       - mainNet
     volumes:
-      - ${IRCD_CONFIG_DIR}:/home/unreal/ircd/conf/
+      # - ${IRCD_CONFIG_DIR}:/home/unreal/ircd/conf/
+      - ${IRCD_CONFIG_DIR}:/conf
 
       # Makes timezone and time information available
       # - /etc/timezone:/etc/timezone:ro
