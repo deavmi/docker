@@ -38,8 +38,8 @@ services:
       # To bypass (at /bypass/*) anubis
       # as it had stopped working properly
       # for me
-      - "WHERE_TO_ADDR_BYPASS=[::1]"
-      - "WHERE_TO_PORT_BYPASS=3001"
+      - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
+      - "WHERE_TO_PORT_BYPASS=3000"
 
   # Actual Gitea service `gitea_old`
   gitea_old:
@@ -169,8 +169,8 @@ services:
       # To bypass (at /bypass/*) anubis
       # as it had stopped working properly
       # for me
-      - "WHERE_TO_ADDR_BYPASS=[::1]"
-      - "WHERE_TO_PORT_BYPASS=3001"
+      - "WHERE_TO_ADDR_BYPASS=gitea"
+      - "WHERE_TO_PORT_BYPASS=3000"
 
   gitea:
     extends:
