@@ -134,7 +134,7 @@ services:
       BIND: ":3001"
       TARGET: http://gitea:3000
       POLICY_FNAME: /policy
-      COOKIE_SECURE: false
+      # COOKIE_SECURE: false
 
   # Reverse proxy with HTTPS for `gitea`
   gitea_web:
