@@ -134,10 +134,10 @@ services:
       BIND: ":3001"
       TARGET: http://gitea:3000
       POLICY_FNAME: /policy
-      COOKIE_SECURE: false
-      COOKIE_SAME_SITE: Lax
+      COOKIE_SECURE: true
+      # COOKIE_SAME_SITE: Lax
       COOKIE_HTTP_ONLY: true
-      COOKIE_DYNAMIC_DOMAIN: true
+      # COOKIE_DYNAMIC_DOMAIN: true
 
   # Reverse proxy with HTTPS for `gitea`
   gitea_web:
@@ -154,7 +154,7 @@ services:
       - "DOMAIN=${GITEA_NEW_DOMAIN}"
       - "WHERE_TO_ADDR=[::1]"
       - "WHERE_TO_PORT=3001"
-      - "DEBUG_LEVEL=DEBUG"
+      - "DEBUG_LEVEL=INFO"
 
   gitea:
     extends:
