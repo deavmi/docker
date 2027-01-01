@@ -25,8 +25,8 @@
 	}
 
 	# Bypass
-	handle /bypass/* {
-		uri_strip /bypass/
-		reverse_proxy {$WHERE_TO_ADDR_BYPASS}:{$WHERE_TO_PORT_BYPASS}
-	}
+	# handle /bypass/* {
+		# uri_strip /bypass/
+		# reverse_proxy {$WHERE_TO_ADDR_BYPASS}:{$WHERE_TO_PORT_BYPASS}
+	# }
 }
