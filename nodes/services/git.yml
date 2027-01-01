@@ -137,6 +137,7 @@ services:
       COOKIE_SECURE: false
       COOKIE_SAME_SITE: Lax
       COOKIE_HTTP_ONLY: true
+      COOKIE_DYNAMIC_DOMAIN: true
 
   # Reverse proxy with HTTPS for `gitea`
   gitea_web:
