@@ -31,6 +31,7 @@ services:
     environment:
       - "DOMAIN=${GITEA_OLD_DOMAIN}"
       # - "WHERE_TO_ADDR=gitea_old_anubis" (FIXME: Lookup fails to resolve by Caddy, not sure why)
+      # - "WHERE_TO_ADDR=[::1]"
       - "WHERE_TO_ADDR=[::1]"
       - "WHERE_TO_PORT=3000"
       - "DEBUG_LEVEL=INFO"
@@ -38,8 +39,8 @@ services:
       # To bypass (at /bypass/*) anubis
       # as it had stopped working properly
       # for me
-      - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
-      - "WHERE_TO_PORT_BYPASS=3000"
+      # - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
+      # - "WHERE_TO_PORT_BYPASS=3000"
 
   # Actual Gitea service `gitea_old`
   gitea_old:
