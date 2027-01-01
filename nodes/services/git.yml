@@ -136,6 +136,7 @@ services:
       POLICY_FNAME: /policy
       COOKIE_SECURE: false
       COOKIE_SAME_SITE: Lax
+      COOKIE_HTTP_ONLY: true
 
   # Reverse proxy with HTTPS for `gitea`
   gitea_web:
