@@ -14,7 +14,6 @@ services:
       TARGET: http://gitea_old:3000
       POLICY_FNAME: /policy
       COOKIE_SECURE: false
-
       OG_PASSTHROUGH: true
 
   # Reverse proxy with HTTPS for `gitea_old`
@@ -31,16 +30,10 @@ services:
     environment:
       - "DOMAIN=${GITEA_OLD_DOMAIN}"
       # - "WHERE_TO_ADDR=gitea_old_anubis" (FIXME: Lookup fails to resolve by Caddy, not sure why)
-      # - "WHERE_TO_ADDR=[::1]"
-      - "WHERE_TO_ADDR=gitea_old"
-      - "WHERE_TO_PORT=3000"
+      - "WHERE_TO_ADDR=[::1]"
+      # - "WHERE_TO_ADDR=gitea_old"
+      - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
-
-      # To bypass (at /bypass/*) anubis
-      # as it had stopped working properly
-      # for me
-      # - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
-      # - "WHERE_TO_PORT_BYPASS=3000"
 
   # Actual Gitea service `gitea_old`
   gitea_old:
@@ -143,12 +136,12 @@ services:
       BIND: ":3001"
       TARGET: http://gitea:3000
       POLICY_FNAME: /policy
-      COOKIE_SECURE: true
-      # COOKIE_SAME_SITE: Lax
-      COOKIE_HTTP_ONLY: true
-      # COOKIE_DYNAMIC_DOMAIN: true
-
+      COOKIE_SECURE: false
       OG_PASSTHROUGH: true
+      
+      # COOKIE_SAME_SITE: Lax
+      # COOKIE_HTTP_ONLY: true
+      # COOKIE_DYNAMIC_DOMAIN: true
 
   # Reverse proxy with HTTPS for `gitea`
   gitea_web:
@@ -163,15 +156,9 @@ services:
     network_mode: service:gitea
     environment:
       - "DOMAIN=${GITEA_NEW_DOMAIN}"
-      - "WHERE_TO_ADDR=gitea"
-      - "WHERE_TO_PORT=3000"
+      - "WHERE_TO_ADDR=[::1]"
+      - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
-
-      # To bypass (at /bypass/*) anubis
-      # as it had stopped working properly
-      # for me
-      - "WHERE_TO_ADDR_BYPASS=gitea"
-      - "WHERE_TO_PORT_BYPASS=3000"
 
   gitea:
     extends:
