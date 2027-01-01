@@ -35,6 +35,12 @@ services:
       - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
 
+      # To bypass (at /bypass/*) anubis
+      # as it had stopped working properly
+      # for me
+      - "WHERE_TO_ADDR_BYPASS=[::1]"
+      - "WHERE_TO_PORT_BYPASS=3001"
+
   # Actual Gitea service `gitea_old`
   gitea_old:
     build:
@@ -159,6 +165,12 @@ services:
       - "WHERE_TO_ADDR=[::1]"
       - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
+
+      # To bypass (at /bypass/*) anubis
+      # as it had stopped working properly
+      # for me
+      - "WHERE_TO_ADDR_BYPASS=[::1]"
+      - "WHERE_TO_PORT_BYPASS=3001"
 
   gitea:
     extends:

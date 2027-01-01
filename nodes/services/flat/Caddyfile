@@ -23,4 +23,9 @@
 	handle /* {
 		reverse_proxy {$WHERE_TO_ADDR}:{$WHERE_TO_PORT}
 	}
+
+	# Bypass
+	handle /bypass/* {
+		reverse_proxy {$WHERE_TO_ADDR_BYPASS}:{$WHERE_TO_PORT_BYPASS}
+	}
 }
