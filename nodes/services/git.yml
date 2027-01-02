@@ -49,7 +49,8 @@ services:
       # - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
       # - "WHERE_TO_PORT_BYPASS=3000"
     volumes:
-      - gitea_old_web_volume
+      # Caddy ephemeral data
+      - gitea_old_web_volume:/data
 
   # Actual Gitea service `gitea_old`
   gitea_old:
@@ -182,7 +183,8 @@ services:
       - "WHERE_TO_ADDR_BYPASS=gitea"
       - "WHERE_TO_PORT_BYPASS=3000"
     volumes:
-      - gitea_web_volume
+      # Caddy ephemeral data
+      - gitea_web_volume:/data
 
   gitea:
     extends:
