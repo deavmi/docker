@@ -1,2 +1,18 @@
 includes:
-  
+  # Yggdrasil
+  - path: yggdrasil/compose.yml
+    env_file:
+      # Defaults
+      - .env
+
+      # Defaults (yggdrasil)
+      - ./core/yggdrasil/.env
+
+  # Mycelium
+  - path: mycelium/compose.yml
+    env_file:
+      # Defaults
+      - .env
+
+      # Defaults (mycelium)
+      - ./core/mycelium/.env
