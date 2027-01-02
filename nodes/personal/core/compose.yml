@@ -6,7 +6,7 @@ include:
       - .env
 
       # Defaults (yggdrasil)
-      - ./core/yggdrasil/.env
+      - ./yggdrasil/.env
 
   # Mycelium
   - path: mycelium/compose.yml
@@ -15,4 +15,4 @@ include:
       - .env
 
       # Defaults (mycelium)
-      - ./core/mycelium/.env
+      - ./mycelium/.env
