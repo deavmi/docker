@@ -19,6 +19,15 @@ include:
       - ./builder/.builder.env.secrets
   - i2p.yml
 
+  # Core networking services
+  - path: core/compose.yml
+    env_file:
+      # Defaults
+      - .env
+
+      # Defaults (builder)
+      - ./core/.env
+
 volumes:
   # Used for caching TLS certificates
   web_volume:
@@ -29,20 +38,6 @@ services:
       file: ../../services/node_exporter/compose.yml
       service: statistics
     container_name: host_statistics
-
-  yggdrasil:
-    extends:
-      file: ../../services/yggdrasil/compose.yml
-      service: yggdrasil
-    container_name: yggdrasil
-    network_mode: "host"
-
-  mycelium:
-    extends:
-      file: ../../services/mycelium/compose.yml
-      service: mycelium
-    container_name: mycelium
-    network_mode: "host"
 
   web:
     container_name: web
