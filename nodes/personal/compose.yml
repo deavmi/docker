@@ -19,6 +19,10 @@ include:
       - ./builder/.builder.env.secrets
   - i2p.yml
 
+volumes:
+  # Used for caching TLS certificates
+  web_volume:
+
 services:
   host-statistics:
     extends:
@@ -47,10 +51,6 @@ services:
     restart: unless-stopped
     networks:
       - mainNet
-    volumes:
-      # Data directory to serve static site files
-      # from
-      - /mnt/datadisk/volumes/web:/webroot:z
     environment:
       - "DOMAIN=${CADDY_DOMAIN}"
       - "DOMAIN_1=${CADDY_DOMAIN_1}"
@@ -60,3 +60,6 @@ services:
       - "[::]:80:80/udp" # TODO: Does quick run on non-HTTPS?
       - "[::]:443:443/tcp"
       - "[::]:443:443/udp"
+    volumes:
+      # Caddy ephemeral data
+      - web_volume:/data

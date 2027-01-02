@@ -1,3 +1,10 @@
+volumes:
+  # Used for caching TLS certificates
+  gitea_old_web_volume:
+
+  # Used for caching TLS certificates
+  gitea_web_volume:
+
 services:
 
   # Anubis reverse proxy for `gitea_old_web`
@@ -35,6 +42,15 @@ services:
       # - "WHERE_TO_ADDR=gitea_old"
       - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
+
+      # To bypass (at /bypass/*) anubis
+      # as it had stopped working properly
+      # for me
+      # - "WHERE_TO_ADDR_BYPASS=gitea_old:3000"
+      # - "WHERE_TO_PORT_BYPASS=3000"
+    volumes:
+      # Caddy ephemeral data
+      - gitea_old_web_volume:/data
 
   # Actual Gitea service `gitea_old`
   gitea_old:
@@ -161,6 +177,15 @@ services:
       - "WHERE_TO_ADDR=[::1]"
       - "WHERE_TO_PORT=3001"
       - "DEBUG_LEVEL=INFO"
+
+      # To bypass (at /bypass/*) anubis
+      # as it had stopped working properly
+      # for me
+      - "WHERE_TO_ADDR_BYPASS=gitea"
+      - "WHERE_TO_PORT_BYPASS=3000"
+    volumes:
+      # Caddy ephemeral data
+      - gitea_web_volume:/data
 
   gitea:
     extends:
