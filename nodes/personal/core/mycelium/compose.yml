@@ -1,7 +1,7 @@
 services:
   mycelium:
     extends:
-      file: ../../services/mycelium/compose.yml
+      file: ../../../../services/mycelium/compose.yml
       service: mycelium
     container_name: mycelium
     network_mode: "host"
