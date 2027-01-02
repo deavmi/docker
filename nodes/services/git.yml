@@ -14,6 +14,7 @@ services:
       TARGET: http://gitea_old:3000
       POLICY_FNAME: /policy
       COOKIE_SECURE: false
+      COOKIE_PARTITIONED: false # According to caskd
       OG_PASSTHROUGH: true
 
   # Reverse proxy with HTTPS for `gitea_old`
@@ -137,6 +138,7 @@ services:
       TARGET: http://gitea:3000
       POLICY_FNAME: /policy
       COOKIE_SECURE: false
+      COOKIE_PARTITIONED: false # According to caskd
       OG_PASSTHROUGH: true
       
       # COOKIE_SAME_SITE: Lax
