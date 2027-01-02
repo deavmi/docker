@@ -1,4 +1,4 @@
-includes:
+include:
   # Yggdrasil
   - path: yggdrasil/compose.yml
     env_file:
